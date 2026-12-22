@@ -1,4 +1,4 @@
-name: Capture London
+name: Capture London via ADSB.lol
 on:
   push:
     paths: ['.github/workflows/capture.yml']

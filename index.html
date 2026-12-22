@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>London Sky Symphony</title>
+<meta name="theme-color" content="#030815">
+<meta property="og:title" content="London Sky Symphony">
+<meta property="og:description" content="Listen to London’s air traffic become a living score. Each passing aircraft plays a note in D.">
+<meta property="og:image" content="https://nurarara.github.io/sky-symphony/og.png">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script></head>
+<body>
+<header><h1>London Sky Symphony</h1><strong id="count">—</strong><div id="caption">Listening for planes above London</div></header>
+<main><canvas aria-label="London radar. Tap an aircraft to inspect its note."></canvas><button id="card" hidden></button></main>
+<section>
+<aside>LOW <i></i> HIGH &nbsp; · &nbsp; D PENTATONIC</aside>
+<div id="intro"><button id="start">▶ &nbsp; Tap to listen to the sky above London</button><small>iPhone: turn off silent mode</small></div>
+<nav hidden><button id="mute">Mute</button><input aria-label="Volume" type="range" value="55"><button id="mode">Calm</button><button id="rec" title="Hide controls. Tap radar to exit">Record</button><button id="full" aria-label="Full screen">⛶</button></nav>
+</section>
+<footer><output>Connecting…</output> &nbsp; <time></time><br><a href="https://www.adsb.lol/">Live data: ADSB.lol (ODbL)</a> &nbsp; · &nbsp; <a href="?replay" id="switch">Replay</a></footer>
+</body></html>

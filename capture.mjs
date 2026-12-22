@@ -1,6 +1,6 @@
 import {writeFile} from 'node:fs/promises'
 import {setTimeout as wait} from 'node:timers/promises'
-const url='https://api.airplanes.live/v2/point/51.5074/-0.1278/30'
+const url='https://api.adsb.lol/v2/point/51.5074/-0.1278/30'
 const frames=[]
 let fails=0
 while(frames.length<60){

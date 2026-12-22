@@ -21,7 +21,8 @@ jobs:
               data=json.load(req.urlopen(req.Request(url,headers={'User-Agent':'LondonSkySymphony/1.0 (github.com/Nurarara/sky-symphony)'}),timeout=45))
               if data['elements']:break
             except Exception as e:print(e)
-          ref=json.loads(open('app.js').read().split('const river=')[1].splitlines()[0])
+          import ast
+          ref=ast.literal_eval(open('app.js').read().split('const river=')[1].splitlines()[0])
           pts=[(p['lat'],p['lon']) for way in data['elements'] for p in way['geometry']]
           result=[]
           for lat,lon in ref:

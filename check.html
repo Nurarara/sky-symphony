@@ -1,1 +1,6 @@
-<!doctype html><title>London feed check</title><body>Connecting…<script>fetch('https://api.adsb.lol/v2/point/51.5074/-0.1278/30').then(async r=>document.body.textContent='HTTP '+r.status+' • '+(await r.json()).ac.length+' aircraft reports').catch(e=>document.body.textContent=String(e))</script>
+<!doctype html><title>London feed check</title><body>Feed test<script>
+(async()=>{for(const base of ['api.adsb.lol/v2/point','opendata.adsb.fi/api/v3/lat/51.5074/lon/-0.1278/dist','api.adsb.one/v2/point','api.airplanes.live/v2/point','api.adsb.lol/v2/lat/51.5074/lon/-0.1278/dist']){
+const el=document.createElement('p');document.body.append(el);el.textContent=base+' '
+try{const r=await fetch('https://'+base+(base.endsWith('point')?'/51.5074/-0.1278':'')+'/30',{cache:'no-store'});let a=await r.json();el.textContent+=r.status+' '+(a.ac?.length??a.aircraft?.length??a.message)}catch(e){el.textContent+=e}
+await new Promise(ok=>setTimeout(ok,1500))
+}})()</script>

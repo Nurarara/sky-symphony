@@ -1,6 +1,6 @@
 <!doctype html><title>London feed check</title><body>Feed test<script>
-(async()=>{for(const base of ['api.adsb.lol/v2/point','opendata.adsb.fi/api/v3/lat/51.5074/lon/-0.1278/dist','api.adsb.one/v2/point','api.airplanes.live/v2/point','api.adsb.lol/v2/lat/51.5074/lon/-0.1278/dist']){
-const el=document.createElement('p');document.body.append(el);el.textContent=base+' '
-try{const r=await fetch('https://'+base+(base.endsWith('point')?'/51.5074/-0.1278':'')+'/30',{cache:'no-store'});let a=await r.json();el.textContent+=r.status+' '+(a.ac?.length??a.aircraft?.length??a.message)}catch(e){el.textContent+=e}
-await new Promise(ok=>setTimeout(ok,1500))
+(async()=>{for(const url of ['https://opensky-network.org/api/states/all?lamin=51.0074&lomin=-0.94&lamax=52.0074&lomax=0.68','https://api.adsb.lol/v2/point/51.5074/-0.1278/30','https://opendata.adsb.fi/api/v2/point/51.5074/-0.1278/30','https://api.adsb.fi/v1/aircraft/point/51.5074/-0.1278/30','https://api.adsb.lol/v2/point/51.5074/-0.1278/30/']){
+const el=document.createElement('p');document.body.append(el);el.textContent=url+' '
+try{const r=await fetch(url,{referrerPolicy:'no-referrer'});let a=await r.json();el.textContent+=r.status+' '+(a.states?.length??a.ac?.length??a.aircraft?.length??a.message)}catch(e){el.textContent+=e}
+await new Promise(ok=>setTimeout(ok,2000))
 }})()</script>

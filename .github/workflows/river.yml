@@ -1,0 +1,38 @@
+name: Trace Thames
+on:
+  push:
+    paths: ['.github/workflows/river.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  river:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import urllib.request as req,urllib.parse as parse,json,math
+          query='[out:json][timeout:25];way["waterway"="river"]["name"="River Thames"](51.34,-0.95,51.58,0.72);out geom;'
+          for host in ['overpass-api.de','overpass.kumi.systems']:
+            try:
+              url='https://'+host+'/api/interpreter?'+parse.urlencode({'data':query})
+              data=json.load(req.urlopen(req.Request(url,headers={'User-Agent':'LondonSkySymphony/1.0 (github.com/Nurarara/sky-symphony)'}),timeout=45))
+              if data['elements']:break
+            except Exception as e:print(e)
+          ref=json.loads(open('app.js').read().split('const river=')[1].splitlines()[0])
+          pts=[(p['lat'],p['lon']) for way in data['elements'] for p in way['geometry']]
+          result=[]
+          for lat,lon in ref:
+            p=min(pts,key=lambda a:(a[0]-lat)**2+(.62*(a[1]-lon))**2)
+            if p not in result:result.append(p)
+          assert len(result)>=30
+          json.dump(result,open('thames.json','w'))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add thames.json
+          git commit -m 'Snap river vertices to OpenStreetMap © contributors, ODbL'
+          git pull --rebase origin main
+          git push origin HEAD:main
